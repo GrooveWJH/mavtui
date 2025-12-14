@@ -1,15 +1,33 @@
-# mavtui
+# mavtui (Stage 0)
 
-🚧 **Preview Only**
+Textual-based proof-of-concept that validates the architecture described in `add.md`.
 
-`main` intentionally stays minimal while we finish the new Textual + pymavlink rewrite.
+## Requirements
 
-To experiment with the current Stage‑0 TUI, switch to the `dev` branch:
+- Python 3.12 for development (runtime compatible down to 3.10).
+- `uv` CLI (<https://docs.astral.sh/uv/>)
+
+## Setup
 
 ```bash
-git checkout dev
 uv sync
+```
+
+## Running Stage-0
+
+```bash
 uv run python main.py --connection /dev/tty.usbmodem01 --baud 57600
 ```
 
-Feedback is welcome while we prepare the first release!
+Flags:
+
+- `--connection`: Pymavlink connection string (serial path or `udp:host:port`).
+- `--baud`: Only used for serial targets.
+
+The UI shows:
+
+- Connection health (green when heartbeats land).
+- Count of received HEARTBEATs.
+- The last MAVLink message type.
+
+Backend worker (pymavlink) and UI (Textual) are decoupled via a thread-safe store so rendering stays smooth regardless of MAVLink rate.

@@ -1,0 +1,11 @@
+[project]
+name = "mavtui"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "textual>=0.58.0",
+    "pymavlink>=2.4.49",
+    "pyserial>=3.5",
+]
