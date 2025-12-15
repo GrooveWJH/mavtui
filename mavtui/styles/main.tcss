@@ -1,0 +1,50 @@
+Screen {
+    align: center top;
+    padding: 1;
+    background: rgba(1,1,1,0);
+}
+
+#status-container {
+    width: 90%;
+    border: round $accent;
+    padding: 1 2;
+    margin-bottom: 0;
+    height: 6w;
+    min-height: 6w;
+    max-height: 6w;
+}
+
+#status-box.connected {
+    border: solid $success;
+    color: $success;
+}
+
+#status-box.disconnected {
+    border: solid $error;
+    color: $error;
+}
+
+
+#message-table-container {
+    width: 90%;
+    border: round $surface;
+    margin-top: 1;
+}
+
+#message-table {
+    height: 25;
+}
+
+MessageDetail {
+    width: 90%;
+    border: round $surface;
+    background: $panel-darken-1;
+    margin-top: 1;
+    height: 20;
+}
+
+#footer .footer-fps {
+    dock: right;
+    padding: 0 1;
+    color: $footer-description-foreground;
+}

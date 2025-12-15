@@ -1,2 +1,8 @@
+.venv/
+__pycache__/
+.DS_Store
 build/
 tmp/
+package/
+dist/
+nuitka-crash-report.xml
