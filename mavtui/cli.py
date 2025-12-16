@@ -3,45 +3,77 @@
 from __future__ import annotations
 
 import argparse
+from importlib.metadata import PackageNotFoundError, version
+from textwrap import dedent
+
+from .transport import DEFAULT_CONNECTION
+
+DESCRIPTION = dedent(
+    """\
+    MAVLink TUI Inspector - A lightweight terminal tool for monitoring MAVLink streams.
+
+    Connection strings:
+      - serial:///dev/ttyUSB0[:BAUD]
+      - udp:IP:PORT
+      - tcp:IP:PORT
+    """
+)
+
+EXAMPLES = dedent(
+    """\
+    Examples:
+      # Connect to local simulation (default)
+      mavtui
+
+      # Connect to a specific UDP port
+      mavtui udp:192.168.1.10:14550
+
+      # Connect to a serial device (Linux)
+      mavtui serial:///dev/ttyUSB0:921600
+
+      # Connect to a serial device (macOS) with explicit baud flag
+      mavtui /dev/tty.usbmodem01 -b 57600
+    """
+)
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Stage-0 MAVLink TUI monitor")
-    parser.add_argument("--transport", choices=["serial", "udp"], default="serial", help="MAVLink transport")
-    parser.add_argument(
-        "--serial-path",
-        default="/dev/tty.usbmodem01",
-        help="Serial device path (used when --transport=serial)",
+    parser = argparse.ArgumentParser(
+        prog="mavtui",
+        description=DESCRIPTION,
+        epilog=EXAMPLES,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
-        "--connection",
-        default=None,
-        help="Backward compatible alias for --serial-path (only for serial mode)",
+        "connection",
+        nargs="?",
+        default=DEFAULT_CONNECTION,
+        metavar="connection",
+        help=f"Connection string (default: {DEFAULT_CONNECTION}).",
     )
     parser.add_argument(
+        "-b",
         "--baud",
         type=int,
         default=57600,
-        help="Baud rate for serial endpoints (ignored for UDP/TCP)",
+        help="Override baud rate for serial transport (default: 57600).",
     )
     parser.add_argument(
-        "--udp-host",
-        default="127.0.0.1",
-        help="UDP host (used when --transport=udp and --udp-endpoint is unset)",
-    )
-    parser.add_argument(
-        "--udp-port",
-        type=int,
-        default=14550,
-        help="UDP port (used when --transport=udp and --udp-endpoint is unset)",
-    )
-    parser.add_argument(
-        "--udp-endpoint",
-        default=None,
-        help="Optional complete UDP endpoint string (e.g. udp:127.0.0.1:14550)",
+        "-v",
+        "--version",
+        action="version",
+        version=f"%(prog)s {_get_version()}",
+        help="Show version and exit.",
     )
     return parser
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return build_parser().parse_args(argv)
+
+
+def _get_version() -> str:
+    try:
+        return version("mavtui")
+    except PackageNotFoundError:
+        return "0.0.0.dev0"
